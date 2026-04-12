@@ -42,7 +42,7 @@
           };
         in
         {
-          defaultPackage.${system} = naersk-lib.buildPackage {
+          packages.${system}.default = naersk-lib.buildPackage {
             src = ./.;
           };
 
