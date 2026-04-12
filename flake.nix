@@ -21,9 +21,19 @@
       );
 
       templates = {
+        custom-systems = {
+          path = ./templates/custom-systems;
+          description = "A flake using forEachSystem and a list of custom systems";
+        };
+
         default = {
           path = ./templates/default;
           description = "A flake using forEachDefaultSystem";
+        };
+
+        rust = {
+          path = ./templates/rust;
+          description = "A flake with nix-overlay and naersk using forEachDefaultSystem";
         };
       };
     };
