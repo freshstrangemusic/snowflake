@@ -7,6 +7,7 @@ let
   forEachSystemWith =
     systems:
     {
+      nixpkgsConfig ? { },
       overlays ? [ ],
     }:
     fn:
@@ -16,6 +17,7 @@ let
         let
           pkgs = (import nixpkgs) {
             inherit system overlays;
+            config = nixpkgsConfig;
           };
         in
         (fn { inherit pkgs system; })
@@ -26,11 +28,12 @@ let
 
   forEachDefaultSystemWith =
     {
+      nixpkgsConfig ? { },
       overlays ? [ ],
     }:
     fn:
     forEachSystemWith defaultSystems {
-      inherit overlays;
+      inherit nixpkgsConfig overlays;
     } fn;
 
   forEachDefaultSystem = fn: forEachDefaultSystemWith { } fn;
